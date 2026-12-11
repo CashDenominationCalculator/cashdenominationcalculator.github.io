@@ -578,6 +578,13 @@ body.nav-open {
   margin: 0 auto var(--space-lg);
 }
 
+.hero-subtitle--keywords {
+  font-size: var(--font-size-sm);
+  margin-top: calc(-1 * var(--space-sm));
+  opacity: 0.88;
+}
+.hero-subtitle--keywords strong { font-weight: 600; }
+
 .trust-badges {
   display: flex;
   flex-wrap: wrap;
