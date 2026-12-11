@@ -3674,7 +3674,14 @@ html {
 .tool-chip.is-active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
 .conv-table-wrap { max-height: 70vh; min-height: 360px; overflow-y: auto; }
 .conv-table th { position: sticky; top: 0; z-index: 1; }
-.conv-table td:first-child, .conv-table td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.conv-table td:first-child, .conv-table td:nth-child(3), .conv-table td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.conv-table { min-width: 860px; }
+.conv-table td:nth-child(2) { min-width: 260px; }
+.conv-table-wrap { overflow-x: auto; }
+.conv-calc { font-variant-numeric: tabular-nums; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin-right: 4px; font-size: 0.9em; }
+.frac-num { padding: 0 4px; border-bottom: 1.5px solid currentColor; }
+.frac-den { padding: 0 4px; }
 .conv-highlight td { background: var(--color-warning-light) !important; }
 .conv-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin: var(--space-sm) 0 var(--space-lg); }
 .conv-downloads { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
