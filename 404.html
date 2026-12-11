@@ -10,16 +10,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', system-ui, sans-serif;
             background: #f8fafc;
             color: #1e293b;
             display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .error-main {
+            flex: 1;
+            display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
             padding: 2rem;
             text-align: center;
         }
@@ -32,8 +38,8 @@
             margin-bottom: 0.5rem;
         }
         .error-icon { font-size: 3rem; margin-bottom: 1rem; }
-        h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
-        p { color: #64748b; line-height: 1.6; margin-bottom: 1.5rem; }
+        .error-container h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .error-container p { color: #64748b; line-height: 1.6; margin-bottom: 1.5rem; }
         .error-links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
         .error-link {
             display: inline-block;
@@ -63,6 +69,7 @@
     </style>
 </head>
 <body>
+    <main class="error-main" id="main-content">
     <div class="error-container">
         <div class="error-icon">&#8377;</div>
         <div class="error-code">404</div>
@@ -76,5 +83,59 @@
         </div>
         <p class="brand"><a href="/">Cash Denomination Calculator</a> &mdash; Free Online Indian Currency Counter</p>
     </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand -->
+                <div class="footer-brand">
+                    <a href="/" class="logo" style="color:#fff;">
+                        <span class="logo-icon" aria-hidden="true">&#8377;</span>
+                        <span>Cash<span style="color:#8ab4f8;">Denomination</span>Calculator</span>
+                    </a>
+                    <p>Free online tools for Indian cash counting and currency denomination calculations. Trusted by thousands of users across India. Your free cash calculator for India.</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="/" class="footer-link">Home</a>
+                        <a href="/about/" class="footer-link">About</a>
+                        <a href="/contact.html" class="footer-link">Contact</a>
+                        <a href="/blog/" class="footer-link">Blog</a>
+                    </div>
+                </div>
+
+                <!-- Column 3: Legal -->
+                <div>
+                    <h3 class="footer-heading">Legal</h3>
+                    <div class="footer-links">
+                        <a href="/privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="/terms.html" class="footer-link">Terms of Use</a>
+                        <a href="/disclaimer.html" class="footer-link">Disclaimer</a>
+                    </div>
+                </div>
+
+                <!-- Column 4: Categories -->
+                <div>
+                    <h3 class="footer-heading">Categories</h3>
+                    <div class="footer-links">
+                        <a href="/tools/" class="footer-link">Tools</a>
+                        <a href="/tools/500-notes-calculator/" class="footer-link">&#8377;500 Notes Calculator</a>
+                        <a href="/indian-currency/" class="footer-link">Indian Currency</a>
+                        <a href="/banking/" class="footer-link">Banking</a>
+                        <a href="/accounting/" class="footer-link">Accounting</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Cash Denomination Calculator. All rights reserved.</p>
+                <p class="disclaimer">Not affiliated with the Reserve Bank of India (RBI) or any government body. Currency information is provided for educational purposes and is sourced from publicly available RBI publications.</p>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
