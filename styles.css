@@ -3813,3 +3813,150 @@ html {
   .calc-example,
   .calc-note { display: none !important; }
 }
+
+/* ==========================================================
+   Mobile layout fixes (December 2026)
+   ========================================================== */
+
+/* Article pages: let the single column shrink to the screen. "1fr" could not go
+   below the 480px minimum width of the scrolling tables inside it, so six articles
+   were 532px wide on every phone and their right side was cut off. */
+.article-layout { grid-template-columns: minmax(0, 1fr); }
+.article-layout > * { min-width: 0; }
+
+@media (min-width: 1024px) {
+  .article-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+}
+
+/* Headings are never justified (they inherited it and showed wide gaps) */
+.content-block { text-align: start; }
+.coming-soon-page p { text-align: center; }
+
+/* Justified paragraphs leave large gaps in narrow phone columns */
+@media (max-width: 600px) {
+  .content-block p,
+  .content-block li,
+  .example-box,
+  .faq-answer-inner,
+  .blog-card-excerpt,
+  .trust-section p,
+  .data-callout,
+  .case-study,
+  .expert-tip { text-align: left; }
+
+  .coming-soon-page p { text-align: center; }
+}
+
+/* About page: team cards stack inside the screen on phones */
+@media (max-width: 600px) {
+  .author-card-full { align-items: stretch; }
+  .author-card-full > div { min-width: 0; }
+  .author-card-full .author-photo-wrap { align-self: center; }
+  .author-card-full .table-responsive table { min-width: 0; }
+  .author-card-full .credentials-table td,
+  .author-card-full p:not(.author-role-full) { text-align: left; }
+
+  /* label above value, so labels no longer break mid-word */
+  .author-card-full .credentials-table tr {
+    display: block;
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  .author-card-full .credentials-table td {
+    display: block;
+    width: auto;
+    padding: 2px var(--space-sm);
+    border-bottom: 0;
+  }
+  .author-card-full .credentials-table td:first-child { white-space: nowrap; }
+}
+
+/* Larger tap targets for breadcrumb and footer links */
+.breadcrumb a {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+@media (max-width: 768px) {
+  .footer-link {
+    display: inline-block;
+    padding: 3px 0;
+  }
+}
+
+/* Small labels at least 12px */
+.blog-card-category { font-size: 0.75rem; }
+.tool-stat small { font-size: 0.75rem; }
+
+/* Homepage: card links and author names big enough to tap */
+.blog-card-link { padding: 4px 0; }
+.author-name a { display: inline-block; padding: 2px 0; }
+.trust-indicator a { padding: 4px 0; }
+
+/* Badges and meta items that hold a sentence. As inline-flex, every bare text run
+   became its own flex item, so on phones a sentence split into narrow columns
+   ("Ed/ito/ri/al note:") and a gap showed before commas. Let the text flow instead. */
+.editorial-badge,
+.reviewed-by,
+.content-meta-item,
+.article-meta-item {
+  display: inline-block;
+}
+/* the author links inside them are now inline: pad them so they stay easy to tap */
+.reviewed-by a,
+.article-meta-item a,
+.ai-disclosure a {
+  padding: 4px 0;
+}
+
+/* Header on narrow phones. The logo text never shrank, so on screens under 360px
+   and from 361px to 389px wide the menu button was pushed past the right edge
+   (and cut off, because the page hides sideways overflow). Size the logo to the screen.
+   The logo text is about 14.4 times its font size wide. */
+@media (max-width: 480px) {
+  .logo { font-size: clamp(0.75rem, calc((100vw - 172px) / 14.4), 1rem); }
+}
+
+@media (max-width: 360px) {
+  .site-header .nav-inner {
+    padding-left: max(var(--space-sm), env(safe-area-inset-left));
+    padding-right: max(var(--space-sm), env(safe-area-inset-right));
+  }
+  .nav-actions { gap: var(--space-xs); }
+  .logo { font-size: clamp(0.6875rem, calc((100vw - 148px) / 14.4), 0.875rem); }
+}
+
+/* Header on 1024-1279px screens (tablets in landscape, small laptops). The full menu
+   needed about 1,090-1,125px, so the dark-mode button sat off the right edge. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .logo { font-size: 1.0625rem; }
+  .logo-icon { width: 32px; height: 32px; }
+  .nav-links { gap: 2px; }
+  .nav-link { padding: var(--space-sm) 9px; }
+}
+
+/* 500-notes tool: on 320px screens the number boxes' built-in width made the
+   cards wider than the screen, cutting off their right edge. */
+.tool-grid-2 { grid-template-columns: minmax(0, 1fr); }
+.tool-grid-2 > * { min-width: 0; }
+@media (min-width: 900px) {
+  .tool-grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.tool-cashrow { grid-template-columns: minmax(0, 1fr) 100px; }
+.tool-cashrow .tool-input { min-width: 0; }
+
+/* Homepage badges under the calculator: the longest one did not fit on
+   screens under 360px and was cut off on both sides. Let it wrap. */
+@media (max-width: 600px) {
+  .trust-badge { white-space: normal; max-width: 100%; text-align: center; }
+}
+
+/* Links in text broke mid-word on phones ("₹500 Notes C / alculator") because of
+   word-break: break-all. Break between words, and inside a word only when it
+   cannot fit on a line (such as a long URL). */
+.article-content a,
+.content-block a,
+.source-citation a {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
