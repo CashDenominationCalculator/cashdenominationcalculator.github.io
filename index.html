@@ -63,19 +63,14 @@
 
     <!-- ==================== STRUCTURED DATA (JSON-LD) ==================== -->
 
-    <!-- 1. WebSite Schema with SearchAction -->
+    <!-- 1. WebSite Schema (site name) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Cash Denomination Calculator — Indian Cash Denomination Calculator",
         "alternateName": "Cash Denomination Calculator",
-        "url": "https://cashdenominationcalculator.github.io/",
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://cashdenominationcalculator.github.io/?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-        }
+        "url": "https://cashdenominationcalculator.github.io/"
     }
     </script>
 
@@ -180,22 +175,6 @@
     }
     </script>
 
-    <!-- 4. BreadcrumbList Schema -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://cashdenominationcalculator.github.io/"
-            }
-        ]
-    }
-    </script>
-
     <!-- 5. Organization Schema -->
     <script type="application/ld+json">
     {
@@ -203,7 +182,7 @@
         "@type": "Organization",
         "name": "Cash Denomination Calculator",
         "url": "https://cashdenominationcalculator.github.io/",
-        "description": "Free online tools for Indian cash counting and currency denomination calculations. Content sourced from RBI publications and reviewed by qualified Chartered Accountants.",
+        "description": "Free online tools for Indian cash counting and currency denomination calculations. Content sourced from RBI publications and reviewed by a senior banker with 12+ years of cash operations experience.",
         "foundingDate": "2024",
         "contactPoint": {
             "@type": "ContactPoint",
@@ -221,21 +200,13 @@
         "headline": "How to Use the Indian Cash Denomination Calculator",
         "description": "Step-by-step guide to counting Indian currency notes and coins using our free denomination calculator. Includes RBI source references, bank deposit slip guidance, and practical examples.",
         "datePublished": "2024-01-01",
-        "dateModified": "2026-02-08",
-        "author": [
-            {
-                "@type": "Person",
-                "name": "Supraja",
-                "jobTitle": "Lead Content Editor",
-                "url": "https://cashdenominationcalculator.github.io/about/#supraja"
-            },
-            {
-                "@type": "Person",
-                "name": "Omprakash",
-                "jobTitle": "Senior Banker & Financial Reviewer",
-                "url": "https://cashdenominationcalculator.github.io/about/#omprakash"
-            }
-        ],
+        "dateModified": "2026-12-12",
+        "author": {
+            "@type": "Person",
+            "name": "Supraja",
+            "jobTitle": "Lead Content Editor",
+            "url": "https://cashdenominationcalculator.github.io/about/#supraja"
+        },
         "publisher": {
             "@type": "Organization",
             "name": "Cash Denomination Calculator",
@@ -243,7 +214,13 @@
         },
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://cashdenominationcalculator.github.io/"
+            "@id": "https://cashdenominationcalculator.github.io/",
+            "reviewedBy": {
+                "@type": "Person",
+                "name": "Omprakash",
+                "jobTitle": "Senior Banker & Financial Reviewer",
+                "url": "https://cashdenominationcalculator.github.io/about/#omprakash"
+            }
         },
         "citation": [
             {
@@ -253,8 +230,8 @@
             },
             {
                 "@type": "CreativeWork",
-                "name": "Reserve Bank of India Annual Report 2023–24",
-                "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx"
+                "name": "Reserve Bank of India Annual Report 2025–26, Chapter VIII: Currency Management",
+                "url": "https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1468"
             },
             {
                 "@type": "Legislation",
@@ -291,7 +268,7 @@
                 "name": "Enter the Number of Notes or Coins for Each Denomination",
                 "text": "Sort your cash into separate piles by denomination. Enter the count for each denomination (₹500, ₹200, ₹100, ₹50, ₹20, ₹10, ₹5, ₹2, ₹1) into the calculator. Subtotals update instantly.",
                 "url": "https://cashdenominationcalculator.github.io/#how-to-use",
-                "image": "https://cashdenominationcalculator.github.io/images/denomination-slip.png"
+                "image": "https://cashdenominationcalculator.github.io/images/calculator-phone-example-760.webp"
             },
             {
                 "@type": "HowToStep",
@@ -313,7 +290,7 @@
                 "name": "Print, Download, or Share Your Denomination Sheet",
                 "text": "Use the Print button for a bank-counter-style denomination slip, Download PDF for a date-stamped audit record, Copy Summary for WhatsApp or email, or Share via your device's native share menu.",
                 "url": "https://cashdenominationcalculator.github.io/#how-to-use",
-                "image": "https://cashdenominationcalculator.github.io/images/calculator-mobile-use.png"
+                "image": "https://cashdenominationcalculator.github.io/images/denomination-sheet-example-1200.webp"
             }
         ]
     }
@@ -427,14 +404,7 @@
         <div class="container">
             <h1 id="hero-title">Indian Cash Denomination Calculator &mdash; Count Your Cash Instantly &amp; Accurately</h1>
             <p class="hero-subtitle">Free online tool trusted by bank cashiers, accountants, shopkeepers, and students across India. Count &#8377;500, &#8377;200, &#8377;100, &#8377;50, &#8377;20, &#8377;10, &#8377;5, &#8377;2, and &#8377;1 denominations with automatic total calculation, PDF export, and print-ready denomination sheets.</p>
-            <p class="hero-subtitle hero-subtitle--keywords">Whether you call it a <strong>cash calculator</strong>, a <strong>note calculator</strong>, or a <strong>money calculator</strong>, it does one job perfectly: turn a pile of Indian notes and coins into an exact rupee total in seconds.</p>
-            <div class="trust-badges" role="list">
-                <span class="trust-badge" role="listitem">&#10003; Based on RBI-recognized denominations</span>
-                <span class="trust-badge" role="listitem">&#10003; 100% Free &amp; Private</span>
-                <span class="trust-badge" role="listitem">&#10003; No data stored &mdash; calculations happen in your browser</span>
-                <span class="trust-badge" role="listitem">&#10003; Works offline</span>
-            </div>
-            <a href="#calculator" class="hero-cta">Start Counting &#8595;</a>
+            <a href="#calculator" class="hero-cta hero-cta--wide-only">Start Counting &#8595;</a>
         </div>
     </section>
 
@@ -468,7 +438,7 @@
                             <!-- ₹500 Note -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#128181;</span>
+                                    <span class="denom-icon" data-icon="&#128181;" aria-hidden="true"></span>
                                     <span>&#8377;500 <span class="denom-type">Note</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -480,7 +450,7 @@
                             <!-- ₹200 Note -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#128181;</span>
+                                    <span class="denom-icon" data-icon="&#128181;" aria-hidden="true"></span>
                                     <span>&#8377;200 <span class="denom-type">Note</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -492,7 +462,7 @@
                             <!-- ₹100 Note -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#128181;</span>
+                                    <span class="denom-icon" data-icon="&#128181;" aria-hidden="true"></span>
                                     <span>&#8377;100 <span class="denom-type">Note</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -504,7 +474,7 @@
                             <!-- ₹50 Note -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#128181;</span>
+                                    <span class="denom-icon" data-icon="&#128181;" aria-hidden="true"></span>
                                     <span>&#8377;50 <span class="denom-type">Note</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -516,7 +486,7 @@
                             <!-- ₹20 Note -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#128181;</span>
+                                    <span class="denom-icon" data-icon="&#128181;" aria-hidden="true"></span>
                                     <span>&#8377;20 <span class="denom-type">Note</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -528,7 +498,7 @@
                             <!-- ₹10 Note/Coin -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#128181;</span>
+                                    <span class="denom-icon" data-icon="&#128181;" aria-hidden="true"></span>
                                     <span>&#8377;10 <span class="denom-type">Note/Coin</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -540,7 +510,7 @@
                             <!-- ₹5 Coin -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#129689;</span>
+                                    <span class="denom-icon" data-icon="&#129689;" aria-hidden="true"></span>
                                     <span>&#8377;5 <span class="denom-type">Coin</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -552,7 +522,7 @@
                             <!-- ₹2 Coin -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#129689;</span>
+                                    <span class="denom-icon" data-icon="&#129689;" aria-hidden="true"></span>
                                     <span>&#8377;2 <span class="denom-type">Coin</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -564,7 +534,7 @@
                             <!-- ₹1 Coin -->
                             <div class="denom-row" role="row">
                                 <div class="denom-label" role="cell">
-                                    <span class="denom-icon" aria-hidden="true">&#129689;</span>
+                                    <span class="denom-icon" data-icon="&#129689;" aria-hidden="true"></span>
                                     <span>&#8377;1 <span class="denom-type">Coin</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
@@ -584,6 +554,8 @@
                                 <span>Total Coins: <strong id="total-coins-count">0</strong></span>
                             </div>
                         </div>
+
+                        <p class="calc-example">Example from Step 1: 15 &times; &#8377;500 + 22 &times; &#8377;100 + 8 &times; &#8377;50 + 30 &times; &#8377;10 = <strong>&#8377;10,400</strong>. <button type="button" class="calc-example-btn" id="btn-try-example">Try this example</button></p>
 
                         <!-- Statistics Panel -->
                         <div class="stats-panel">
@@ -635,6 +607,14 @@
 
                     </div><!-- /.calculator-body -->
                 </div><!-- /.calculator-wrapper -->
+
+                <div class="trust-badges trust-badges--light" role="list">
+                    <span class="trust-badge" role="listitem">&#10003; Based on RBI-recognized denominations</span>
+                    <span class="trust-badge" role="listitem">&#10003; 100% Free &amp; Private</span>
+                    <span class="trust-badge" role="listitem">&#10003; No data stored &mdash; calculations happen in your browser</span>
+                    <span class="trust-badge" role="listitem">&#10003; Works offline</span>
+                </div>
+                <p class="calc-note">Whether you call it a <strong>cash calculator</strong>, a <strong>note calculator</strong>, or a <strong>money calculator</strong>, it does one job perfectly: turn a pile of Indian notes and coins into an exact rupee total in seconds.</p>
             </div><!-- /.container -->
         </section>
 
@@ -657,7 +637,7 @@
                 <div class="section-card content-block">
 
                     <h2 id="howto-title">
-                        <span class="section-title-icon" aria-hidden="true">&#128218;</span>
+                        <span class="section-title-icon" data-icon="&#128218;" aria-hidden="true"></span>
                         How to Use the Indian Cash Denomination Calculator
                     </h2>
 
@@ -685,7 +665,7 @@
                     <div class="content-meta">
                         <span class="content-meta-item">
                             <span class="content-meta-label">Last updated:</span>
-                            <time datetime="2026-02-08">8 February 2026</time>
+                            <time datetime="2026-12-12">12 December 2026</time>
                         </span>
                         <span class="content-meta-item">
                             <span class="content-meta-label">Sources:</span> RBI, ICAI, Income Tax Dept.
@@ -708,8 +688,8 @@
                     <p>If you have ever stood at a bank counter and watched a cashier count a stack of notes twice because the first tally did not match the deposit slip, you already understand why denomination-wise cash counting matters. The problem is not the arithmetic &mdash; multiplying 15 by 500 is simple enough. The problem is doing nine such multiplications in sequence, under time pressure, without transposing a digit, skipping a denomination, or double-counting a note that stuck to the one above it. That is exactly the gap a dedicated <strong>cash calculator</strong> fills.</p>
 
                     <figure class="content-figure">
-                        <img src="/images/bank-cashier-counting.png" alt="Bank cashier counting Indian ₹500 currency notes using the fan-and-count method at a nationalised bank branch counter" width="1376" height="768" loading="eager" class="content-image" fetchpriority="high">
-                        <figcaption>A bank cashier uses the fan-and-count method to verify &#8377;500 notes &mdash; the same technique described in Step 1 below. <em>Image: Cash Denomination Calculator Editorial Team.</em></figcaption>
+                        <img src="/images/bank-cashier-counting-800.webp" srcset="/images/bank-cashier-counting-400.webp 400w, /images/bank-cashier-counting-800.webp 800w, /images/bank-cashier-counting-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 84px), 1040px" alt="Illustration of a bank cashier fanning a stack of ₹500 notes at a branch counter" width="800" height="447" loading="lazy" decoding="async" class="content-image">
+                        <figcaption>The fan-and-count method described in Step 1 below, shown on a stack of &#8377;500 notes. <em>Illustrative image.</em></figcaption>
                     </figure>
 
                     <p>This guide walks you through using our calculator step by step, but more importantly, it explains <em>why</em> each step exists, what real-world mistakes it prevents, and how the tool aligns with the denomination-slip format that Indian banks actually require at the counter. For a deeper tutorial, see our <a href="/articles/how-to-use-indian-cash-denomination-calculator.html">complete step-by-step guide to using the calculator</a>. If you need printable denomination sheets, check our <a href="/articles/cash-denomination-sheet-format-template.html">cash denomination sheet format and template guide</a>.</p>
@@ -721,8 +701,8 @@
                     <p>The calculator lists all nine denominations currently in active circulation as recognised by the RBI: &#8377;500, &#8377;200, &#8377;100, &#8377;50, and &#8377;20 banknotes; the &#8377;10 denomination (which circulates as both a <a href="https://www.rbi.org.in/Scripts/ic_banknotes.aspx" rel="nofollow noopener" target="_blank">Mahatma Gandhi Series banknote</a> and a bimetallic coin); and &#8377;5, &#8377;2, and &#8377;1 coins. Each input field accepts only positive whole numbers &mdash; the tool automatically strips out decimals, negative signs, and non-numeric characters &mdash; so there is no risk of accidental entry errors.</p>
 
                     <figure class="content-figure content-figure-right">
-                        <img src="/images/denomination-slip.png" alt="Filled SBI denomination slip showing denomination-wise cash breakup for ₹500, ₹200, ₹100, ₹50, and ₹20 notes with bank stamp" width="1200" height="896" loading="lazy" class="content-image">
-                        <figcaption>A filled denomination slip at an SBI counter &mdash; the same format our Print feature generates. <em>Image: Cash Denomination Calculator Editorial Team.</em></figcaption>
+                        <img src="/images/denomination-sheet-example-800.webp" srcset="/images/denomination-sheet-example-400.webp 400w, /images/denomination-sheet-example-800.webp 800w, /images/denomination-sheet-example-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 84px), 420px" alt="Denomination sheet from the calculator's Download PDF button for 15 × ₹500, 22 × ₹100, 8 × ₹50 and 30 × ₹10, with a ₹10,400 grand total and the amount in words" width="800" height="519" loading="lazy" decoding="async" class="content-image">
+                        <figcaption>The sheet that the Download PDF button produces for the example below: one row per denomination, a &#8377;10,400 grand total and the amount in words. <em>Screenshot of this calculator.</em></figcaption>
                     </figure>
 
                     <div class="example-box">
@@ -730,20 +710,20 @@
                     </div>
 
                     <div class="expert-tip">
-                        <div class="expert-tip-title">&#128161; Pro Tip from Bank Cash Handling</div>
-                        <p>When counting notes in bulk, use the &ldquo;fan-and-count&rdquo; method: hold a stack of same-denomination notes in your left hand, fan them with your right thumb, and count in groups of five. After every 20 notes, place a finger as a marker. This is the method used by bank tellers across India, and it reduces miscounting by roughly 80% compared to flipping notes one by one. Once you have your per-denomination count, enter it into the calculator rather than attempting the multiplication in your head.</p>
+                        <div class="expert-tip-title" data-icon="&#128161;">Pro Tip from Bank Cash Handling</div>
+                        <p>When counting notes in bulk, use the &ldquo;fan-and-count&rdquo; method: hold a stack of same-denomination notes in your left hand, fan them with your right thumb, and count in groups of five. After every 20 notes, place a finger as a marker. Bank tellers across India use this method because counting in fives makes a miscount easier to catch than flipping notes one by one. Once you have your per-denomination count, enter it into the calculator rather than attempting the multiplication in your head.</p>
                     </div>
 
                     <h3>Step 2: Review Your Denomination-Wise Subtotals</h3>
 
                     <p>As you type each number, the subtotal for that row appears immediately on the right side of the grid. This real-time feedback exists for a specific reason: it makes large errors visually obvious <em>before</em> they propagate into the grand total. If you accidentally type <code>150</code> instead of <code>15</code> for &#8377;500 notes, the subtotal shows &#8377;75,000 instead of &#8377;7,500 &mdash; a tenfold discrepancy that jumps out when you glance at the column. Think of it as a built-in <strong>cash counter</strong> that double-checks every row as you go.</p>
 
-                    <p>In practice, the most common denomination-counting mistakes at Indian retail counters are: (a) confusing &#8377;200 notes with &#8377;50 notes because both use blue tones under fluorescent lighting; (b) accidentally including old Mahatma Gandhi Series &#8377;100 notes (orange-pink) with new series &#8377;200 notes (bright yellow) in the same pile; and (c) double-counting notes that stick together due to humidity &mdash; a daily reality during the monsoon months in coastal and eastern India. Row-by-row subtotal verification catches all three error types before you submit a deposit slip that does not balance.</p>
+                    <p>In practice, the most common denomination-counting mistakes at Indian retail counters are: (a) mixing up notes of similar colour, such as the bright-yellow &#8377;200 and the greenish-yellow &#8377;20, under warm lighting; (b) accidentally including old Mahatma Gandhi Series &#8377;100 notes (orange-pink) with new series &#8377;200 notes (bright yellow) in the same pile; and (c) double-counting notes that stick together due to humidity &mdash; a daily reality during the monsoon months in coastal and eastern India. Row-by-row subtotal verification catches all three error types before you submit a deposit slip that does not balance.</p>
 
                     <div class="data-callout">
-                        <div class="data-callout-title">&#128202; Why This Matters &mdash; Real Numbers</div>
-                        <p>According to the RBI&rsquo;s Annual Report 2023&ndash;24<a href="#sources" class="source-ref" title="See source 2">[2]</a>, the volume of banknotes in circulation as of 31 March 2024 was <strong>13,054 crore pieces</strong> (130.54 billion notes) with a total value of <strong>&#8377;35.15 lakh crore</strong>. The &#8377;500 denomination alone accounted for <strong>86.5% of the total value</strong> in circulation. Even a 0.1% counting error on a daily &#8377;500-note tally of &#8377;50,000 translates to &#8377;50 per day, or &#8377;18,250 per year &mdash; a meaningful loss for a small business.</p>
-                        <p>The same report notes that 21.6 crore counterfeit notes were detected across the banking system in FY2023&ndash;24. Denomination-wise counting forces you to examine each note type individually, which also increases your chance of spotting counterfeits.</p>
+                        <div class="data-callout-title" data-icon="&#128202;">Why This Matters &mdash; Real Numbers</div>
+                        <p>According to the RBI&rsquo;s Annual Report 2025&ndash;26<a href="#sources" class="source-ref" title="See source 2">[2]</a>, banknotes in circulation on 31 March 2026 totalled about <strong>17,132 crore pieces</strong> (171.3 billion notes) worth <strong>&#8377;41.24 lakh crore</strong>. The &#8377;500 denomination alone accounted for <strong>85.5% of that value</strong>. Even a 0.1% counting error on a daily &#8377;500-note tally of &#8377;50,000 translates to &#8377;50 per day, or &#8377;18,250 per year &mdash; a meaningful loss for a small business.</p>
+                        <p>The same report counts <strong>2,29,746 counterfeit notes</strong> detected in the banking system in 2025&ndash;26. Denomination-wise counting forces you to examine each note type individually, which also increases your chance of spotting counterfeits.</p>
                     </div>
 
                     <h3>Step 3: Check the Grand Total and Amount in Words</h3>
@@ -753,7 +733,7 @@
                     <p>Directly beneath the total, the calculator shows the amount in words &mdash; for example, &ldquo;One Lakh Twenty-Three Thousand Four Hundred Fifty-Six Rupees Only.&rdquo; This is the exact phrasing required on bank instruments under Section 6 of the <strong>Negotiable Instruments Act, 1881</strong><a href="#sources" class="source-ref" title="See source 3">[3]</a>, which mandates that the amount on a cheque must be stated in both figures and words. Banks will return cheques and reject deposit slips where the words and figures do not match. Having the calculator generate the words for you eliminates this common rejection point.</p>
 
                     <div class="expert-tip">
-                        <div class="expert-tip-title">&#128161; Common Mistake with Indian Numbering</div>
+                        <div class="expert-tip-title" data-icon="&#128161;">Common Mistake with Indian Numbering</div>
                         <p>Many people write &ldquo;Twelve Lakh&rdquo; for &#8377;12,00,000 but then write the figure as &#8377;1,200,000 (Western format) on the same slip. Banks treat this as a mismatch. Always use &#8377;12,00,000 in figures when you write &ldquo;Twelve Lakh&rdquo; in words. Our calculator displays both in the correct Indian format so you can copy them directly onto your deposit slip or voucher.</p>
                     </div>
 
@@ -769,11 +749,20 @@
 
                     <p><strong>Share (&#128228;)</strong> &mdash; Uses your device&rsquo;s native share functionality (Web Share API) on supported mobile browsers, letting you send the calculator link directly via WhatsApp, Telegram, SMS, or email with one tap.</p>
 
-                    <h3>Who Should Use This Calculator?</h3>
+                </div><!-- /.section-card -->
+            </div><!-- /.container -->
+        </section>
 
-                    <figure class="content-figure">
-                        <img src="/images/calculator-mobile-use.png" alt="Shopkeeper using the Cash Denomination Calculator denomination calculator on a smartphone at a retail counter with Indian currency notes" width="896" height="1200" loading="lazy" class="content-image">
-                        <figcaption>A retailer uses Cash Denomination Calculator on a smartphone to tally the day&rsquo;s cash collection &mdash; no app download or internet needed after the initial page load. <em>Image: Cash Denomination Calculator Editorial Team.</em></figcaption>
+        <!-- ==================== SECTION 4b: WHO SHOULD USE ==================== -->
+        <section id="who-should-use" class="section" aria-labelledby="who-should-use-title">
+            <div class="container">
+                <div class="section-card content-block">
+
+                    <h2 id="who-should-use-title">Who Should Use This Calculator?</h2>
+
+                    <figure class="content-figure content-figure-right content-figure--phone">
+                        <img src="/images/calculator-phone-example-760.webp" srcset="/images/calculator-phone-example-400.webp 400w, /images/calculator-phone-example-760.webp 760w" sizes="(max-width: 767px) 260px, 300px" alt="The calculator on a phone screen with the Step 1 example entered, showing a grand total of ₹10,400" width="760" height="2066" loading="lazy" decoding="async" class="content-image">
+                        <figcaption>The calculator on a phone, with a shopkeeper&rsquo;s closing count from Step 1 entered. Everything runs in the browser; there is no app to install. <em>Screenshot of this calculator.</em></figcaption>
                     </figure>
 
                     <p><strong>Bank cashiers and tellers</strong> &mdash; learn <a href="/articles/how-banks-use-denomination-calculators.html">how banks use denomination calculators</a> for daily cash tallying. They reconcile their cash drawers at the start and end of every shift. The standard bank procedure requires counting each denomination separately, recording the count on a denomination register, and tallying it against the system-generated cash position report. A senior cashier at a busy urban SBI branch may handle 200&ndash;400 cash transactions per day<a href="#sources" class="source-ref" title="See source 2">[2]</a>. Using a digital denomination calculator instead of a handheld calculator reduces the shift-end reconciliation from approximately 15&ndash;20 minutes of manual arithmetic to under 3 minutes of data entry, freeing time for customer service and reducing overtime. For a teller, a reliable <strong>cash calculator</strong> at the counter is as essential as the <strong>cash counter</strong> machine behind it.</p>
@@ -789,7 +778,7 @@
                     <p><strong>Anyone depositing cash at a bank branch</strong> needs a denomination count. Under the RBI&rsquo;s <strong>Master Direction &mdash; Know Your Customer (KYC) Direction, 2016</strong> (updated 2024)<a href="#sources" class="source-ref" title="See source 7">[7]</a>, cash deposits exceeding &#8377;50,000 in a single transaction require PAN or Form 60. For deposits exceeding &#8377;10 lakh in a financial year in a savings account (or &#8377;50 lakh in a current account), banks must file a Cash Transaction Report (CTR) with the Financial Intelligence Unit. Having an accurate, pre-prepared denomination slip not only speeds up your transaction but also creates a personal record that may be useful during tax assessment if the deposit is questioned.</p>
 
                     <div class="case-study">
-                        <div class="case-study-title">&#128221; Real-World Case Study &mdash; Ravi Sharma, Kirana Store Owner</div>
+                        <h3 class="case-study-title">Case study: Ravi Sharma, kirana store owner, Jaipur</h3>
                         <p>&ldquo;I run a general store near Mansarovar in Jaipur &mdash; Sharma Kirana &amp; General Store. We have been open since 2014 and most of our customers still pay in cash. On a normal weekday I handle around &#8377;35,000&ndash;&#8377;45,000 in cash sales, but during Diwali week last October it crossed &#8377;1,20,000 per day because of dry-fruit and gift-hamper orders.</p>
                         <p>My routine used to be: after pulling down the shutter at 10 PM, I would sit with a calculator and a notebook and count everything denomination by denomination. It would take me 20&ndash;25 minutes on a regular day, and during Diwali week I was sitting until almost 11 PM because the notes were all mixed up &mdash; &#8377;500s stuffed between &#8377;20s, coins thrown into the same drawer as notes.</p>
                         <p>Omprakash is a family friend and he told me about Cash Denomination Calculator. The first night I tried it &mdash; 18 October 2025 &mdash; I sorted the cash into piles like he said, then entered the count on my phone: 42 notes of &#8377;500, 18 of &#8377;200, 65 of &#8377;100, 28 of &#8377;50, 15 of &#8377;20, 40 coins of &#8377;10, and some &#8377;5 and &#8377;1 coins. The total came to &#8377;1,18,550 and matched my UPI+cash day-book within &#8377;30 (one &#8377;20 note and a &#8377;10 coin had fallen behind the counter). The whole count took 4 minutes.</p>
@@ -798,7 +787,7 @@
                     </div>
 
                     <div class="case-study">
-                        <div class="case-study-title">&#128221; Real-World Case Study &mdash; Neha Agarwal, Chartered Accountant</div>
+                        <h3 class="case-study-title">Case study: Neha Agarwal, chartered accountant, Varanasi</h3>
                         <p>&ldquo;I am a practising CA based in Varanasi &mdash; I run a small firm with two articleship trainees and we handle the books for about 45 clients, mostly small businesses and traders in the Godowlia and Sigra areas. Every quarter-end, we do physical cash verification for clients who maintain petty cash imprest funds. Under the ICAI Guidance Note<a href="#sources" class="source-ref" title="See source 6">[6]</a>, the auditor has to document denomination-wise cash on hand at the date of verification.</p>
                         <p>Before Cash Denomination Calculator, my process was painful. I would go to the client&rsquo;s office, sit with their cashier, count every note and coin into piles, write it all down on a sheet of paper, multiply each on my phone&rsquo;s calculator, add up the subtotals, then type the whole thing into an Excel sheet back at the office for the working paper file. For one client &mdash; a saree trader near Vishwanath Gali who keeps &#8377;2&ndash;3 lakh in the drawer at any time &mdash; this process took 35 to 40 minutes.</p>
                         <p>I started using Cash Denomination Calculator in December 2025 during the Q3 closing. On 31 December, I went to the same saree trader&rsquo;s shop for cash verification. The count was: 84 notes of &#8377;500, 12 of &#8377;200, 38 of &#8377;100, 25 of &#8377;50, 42 of &#8377;20, 60 coins of &#8377;10, 15 of &#8377;5, and a handful of &#8377;2 and &#8377;1. Cash Denomination Calculator showed &#8377;2,53,220 &mdash; I cross-verified the &#8377;500 pile twice because it was the biggest, and it matched. Total time from sorting to final total: 6 minutes. Then I pressed Print, and that sheet went straight into the audit file as the denomination certificate. No retyping into Excel.</p>
@@ -806,7 +795,16 @@
                         <p class="case-study-meta">&mdash; <strong>Neha Agarwal</strong>, CA (ICAI), Agarwal &amp; Associates, Varanasi &bull; Using Cash Denomination Calculator since December 2025</p>
                     </div>
 
-                    <h3>Why Manual Cash Counting Leads to Errors</h3>
+                </div><!-- /.section-card -->
+            </div><!-- /.container -->
+        </section>
+
+        <!-- ==================== SECTION 4c: COUNTING ERRORS ==================== -->
+        <section id="counting-errors" class="section" aria-labelledby="counting-errors-title">
+            <div class="container">
+                <div class="section-card content-block">
+
+                    <h2 id="counting-errors-title">Why Manual Cash Counting Leads to Errors</h2>
 
                     <p>Human error in cash counting is not a matter of carelessness &mdash; it is a predictable consequence of how our brains process repetitive numerical tasks. Cognitive research on counting accuracy shows that error rates increase sharply after the first 50&ndash;60 items in a sequence, a phenomenon called <strong>vigilance decrement</strong>. For a shopkeeper counting 200 notes at the end of a tiring 12-hour day, the final quarter of the count is statistically the most error-prone.</p>
 
@@ -823,7 +821,7 @@
                         <tbody>
                             <tr>
                                 <td><strong>Denomination confusion</strong></td>
-                                <td>&#8377;200 (yellow) and &#8377;50 (fluorescent blue) look similar under warm lighting; old &amp; new series &#8377;100 notes differ in colour</td>
+                                <td>&#8377;200 (bright yellow) and &#8377;20 (greenish yellow) look alike under warm lighting; old &amp; new series &#8377;100 notes differ in colour</td>
                                 <td>Forces you to sort by denomination first, then count each pile separately</td>
                             </tr>
                             <tr>
@@ -849,32 +847,35 @@
                         </tbody>
                     </table></div>
 
-                    <p>The RBI&rsquo;s own infrastructure reflects the magnitude of this problem. According to its Annual Report<a href="#sources" class="source-ref" title="See source 2">[2]</a>, the RBI operated <strong>19 issue offices and over 4,000 currency chests</strong> across the country in FY2023&ndash;24 and processed lakhs of crore in notes through high-speed sorting machines that count, authenticate, and sort notes at rates exceeding 30 notes per second. These machines exist precisely because manual counting at institutional scale is unacceptably error-prone. Our calculator brings a fraction of that automation to anyone with a smartphone &mdash; for free. In other words, a browser-based <strong>money calculator</strong> is the household version of the RBI&rsquo;s sorting machine.</p>
+                    <p>The RBI&rsquo;s own infrastructure reflects the magnitude of this problem. According to its Annual Report<a href="#sources" class="source-ref" title="See source 2">[2]</a>, the RBI works through <strong>19 issue offices and 2,599 currency chests</strong> across the country (end-March 2026) and processes lakhs of crore in notes through high-speed sorting machines that count, authenticate, and sort notes at rates exceeding 30 notes per second. These machines exist precisely because manual counting at institutional scale is unacceptably error-prone. Our calculator brings a fraction of that automation to anyone with a smartphone &mdash; for free. In other words, a browser-based <strong>money calculator</strong> is the household version of the RBI&rsquo;s sorting machine.</p>
 
-                    <h3>Understanding Indian Currency Denominations</h3>
+                </div><!-- /.section-card -->
+            </div><!-- /.container -->
+        </section>
+
+        <!-- ==================== SECTION 4d: DENOMINATIONS ==================== -->
+        <section id="indian-currency-denominations" class="section" aria-labelledby="indian-currency-denominations-title">
+            <div class="container">
+                <div class="section-card content-block">
+
+                    <h2 id="indian-currency-denominations-title">Understanding Indian Currency Denominations</h2>
 
                     <p>India&rsquo;s currency, the Indian Rupee (&#8377;), is issued by the Reserve Bank of India under the authority of the <strong>Reserve Bank of India Act, 1934</strong> (Section 22). Coins are minted by the Government of India under the <strong>Coinage Act, 2011</strong>, and issued into circulation through the RBI. As of February 2026, the banknotes in active circulation are &#8377;500, &#8377;200, &#8377;100, &#8377;50, &#8377;20, and &#8377;10 &mdash; all belonging to the <a href="https://www.rbi.org.in/Scripts/ic_banknotes.aspx" rel="nofollow noopener" target="_blank">Mahatma Gandhi (New) Series</a> introduced between 2016 and 2019.</p>
 
-                    <p>The &#8377;2000 denomination, introduced on 8 November 2016 during the demonetisation of old &#8377;500 and &#8377;1000 notes, was withdrawn from active circulation on <strong>19 May 2023</strong> via <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12508&Mode=0" rel="nofollow noopener" target="_blank">RBI circular RBI/2023-24/32</a><a href="#sources" class="source-ref" title="See source 8">[8]</a>. By 30 September 2023, 93% of the &#8377;2000 notes in circulation had been returned. While they technically remain legal tender, no bank dispenses them, and this calculator therefore excludes &#8377;2000 from its denomination list to reflect the notes you will actually encounter in daily transactions.</p>
+                    <p>The &#8377;2000 denomination, introduced on 8 November 2016 during the demonetisation of old &#8377;500 and &#8377;1000 notes, was withdrawn from active circulation on <strong>19 May 2023</strong> via <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12508&Mode=0" rel="nofollow noopener" target="_blank">RBI circular RBI/2023-24/32</a><a href="#sources" class="source-ref" title="See source 8">[8]</a>. By 31 March 2026, 98.45% of the &#8377;2000 notes in circulation at the time of the announcement had been returned<a href="#sources" class="source-ref" title="See source 2">[2]</a>. While they technically remain legal tender, no bank dispenses them, and this calculator therefore excludes &#8377;2000 from its denomination list to reflect the notes you will actually encounter in daily transactions.</p>
 
                     <p>Coins in current circulation &mdash; &#8377;10, &#8377;5, &#8377;2, and &#8377;1 &mdash; are minted at the four Government of India Mints in <strong>Mumbai (&#9679;), Kolkata (no mint mark), Hyderabad (&#9733;), and Noida (&#9702;)</strong>. The mint mark is a small symbol below the year on the coin&rsquo;s obverse. All coins feature the Lion Capital of Ashoka and display the denomination in both English and Hindi (Devanagari script), as mandated by the Coinage Act.</p>
 
-                    <!-- E-E-A-T: Linked source citations -->
-                    <div class="source-citation" id="sources">
-                        <div class="source-citation-title">&#128218; Sources &amp; References</div>
-                        <ul>
-                            <li><strong>[1]</strong> RBI Master Direction &mdash; Reserve Bank of India (Currency Distribution &amp; Exchange) Directions, 2024. <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11510" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
-                            <li><strong>[2]</strong> Reserve Bank of India Annual Report 2023&ndash;24, Chapter VIII: Currency Management. <a href="https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
-                            <li><strong>[3]</strong> The Negotiable Instruments Act, 1881 (Section 6 &amp; Section 18). <a href="https://www.indiacode.nic.in/handle/123456789/2187" rel="nofollow noopener" target="_blank">indiacode.nic.in</a></li>
-                            <li><strong>[4]</strong> Income Tax Act, 1961, Section 44AA &mdash; Maintenance of accounts. <a href="https://www.incometax.gov.in/iec/foportal" rel="nofollow noopener" target="_blank">incometax.gov.in</a></li>
-                            <li><strong>[5]</strong> RBI Payments Vision 2025. <a href="https://www.rbi.org.in/Scripts/PublicationVisionDocuments.aspx?Id=1202" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
-                            <li><strong>[6]</strong> ICAI Guidance Note on Audit of Cash and Bank Balances (Revised 2016). <a href="https://www.icai.org" rel="nofollow noopener" target="_blank">icai.org</a></li>
-                            <li><strong>[7]</strong> RBI Master Direction &mdash; Know Your Customer (KYC) Direction, 2016 (Updated 2024). <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
-                            <li><strong>[8]</strong> RBI Circular: Withdrawal of &#8377;2000 denomination banknotes (RBI/2023-24/32, 19 May 2023). <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12508" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
-                        </ul>
-                    </div>
+                </div><!-- /.section-card -->
+            </div><!-- /.container -->
+        </section>
 
-                    <h3>Frequently Asked Questions</h3>
+        <!-- ==================== SECTION 4e: FAQ ==================== -->
+        <section id="faq" class="section" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section-card content-block">
+
+                    <h2 id="faq-title">Frequently Asked Questions</h2>
 
                     <div class="faq-list" role="list">
 
@@ -954,87 +955,110 @@
             </div><!-- /.container -->
         </section>
 
+        <!-- ==================== SECTION 4f: SOURCES ==================== -->
+        <section id="sources" class="section" aria-labelledby="sources-title">
+            <div class="container">
+                <div class="section-card content-block">
+
+                    <h2 id="sources-title">Sources and References</h2>
+                    <div class="source-citation">
+                        <ul>
+                            <li><strong>[1]</strong> RBI Master Direction &mdash; Reserve Bank of India (Currency Distribution &amp; Exchange) Directions, 2024. <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11510" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
+                            <li><strong>[2]</strong> Reserve Bank of India Annual Report 2025&ndash;26, Chapter VIII: Currency Management (29 May 2026). <a href="https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1468" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
+                            <li><strong>[3]</strong> The Negotiable Instruments Act, 1881 (Section 6 &amp; Section 18). <a href="https://www.indiacode.nic.in/handle/123456789/2187" rel="nofollow noopener" target="_blank">indiacode.nic.in</a></li>
+                            <li><strong>[4]</strong> Income Tax Act, 1961, Section 44AA &mdash; Maintenance of accounts. <a href="https://www.incometax.gov.in/iec/foportal" rel="nofollow noopener" target="_blank">incometax.gov.in</a></li>
+                            <li><strong>[5]</strong> RBI Payments Vision 2025. <a href="https://www.rbi.org.in/Scripts/PublicationVisionDocuments.aspx?Id=1202" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
+                            <li><strong>[6]</strong> ICAI Guidance Note on Audit of Cash and Bank Balances (Revised 2016). <a href="https://www.icai.org" rel="nofollow noopener" target="_blank">icai.org</a></li>
+                            <li><strong>[7]</strong> RBI Master Direction &mdash; Know Your Customer (KYC) Direction, 2016 (Updated 2024). <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
+                            <li><strong>[8]</strong> RBI Circular: Withdrawal of &#8377;2000 denomination banknotes (RBI/2023-24/32, 19 May 2023). <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12508" rel="nofollow noopener" target="_blank">rbi.org.in</a></li>
+                        </ul>
+                    </div>
+
+                </div><!-- /.section-card -->
+            </div><!-- /.container -->
+        </section>
+
         <!-- ==================== SECTION 5: INDIAN CURRENCY QUICK REFERENCE ==================== -->
         <section id="currency-reference" class="section" aria-labelledby="currency-ref-title">
             <div class="container">
                 <div class="section-card">
-                    <h2 id="currency-ref-title">
-                        <span class="section-title-icon" aria-hidden="true">&#8377;</span>
+                    <h2 id="currency-ref-title" class="section-heading">
+                        <span class="section-title-icon" data-icon="&#8377;" aria-hidden="true"></span>
                         Indian Currency Quick Reference
                     </h2>
                     <p style="color: var(--color-text-secondary); margin-bottom: var(--space-lg);">All nine current denominations recognised by the Reserve Bank of India, at a glance.</p>
 
                     <div class="currency-photos">
                         <figure class="content-figure content-figure-inline">
-                            <img src="/images/indian-currency-notes.png" alt="Indian banknotes of the Mahatma Gandhi New Series: ₹500 (grey), ₹200 (yellow), ₹100 (lavender), ₹50 (blue), and ₹20 (greenish-yellow) arranged in descending order" width="1376" height="768" loading="lazy" class="content-image">
-                            <figcaption>Current Indian banknotes &mdash; Mahatma Gandhi (New) Series, arranged by denomination. <em>Image: Cash Denomination Calculator Editorial Team.</em></figcaption>
+                            <img src="/images/indian-currency-notes-800.webp" srcset="/images/indian-currency-notes-400.webp 400w, /images/indian-currency-notes-800.webp 800w, /images/indian-currency-notes-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 84px), 510px" alt="Illustration of Mahatma Gandhi (New) Series notes: ₹500 (grey), ₹200 (yellow), ₹100 (lavender), ₹50 (blue) and ₹20 (greenish yellow)" width="800" height="447" loading="lazy" decoding="async" class="content-image">
+                            <figcaption>Current Indian banknotes of the Mahatma Gandhi (New) Series, arranged by denomination. <em>Illustrative image, not an exact reproduction of the notes.</em></figcaption>
                         </figure>
                         <figure class="content-figure content-figure-inline">
-                            <img src="/images/indian-coins.png" alt="Indian coins: ₹10 bimetallic, ₹5 nickel-brass, ₹2 ferritic stainless steel, and ₹1 stainless steel coins with Lion Capital of Ashoka emblem" width="1376" height="768" loading="lazy" class="content-image">
-                            <figcaption>Current Indian coins &mdash; &#8377;10, &#8377;5, &#8377;2, and &#8377;1 &mdash; all featuring the Lion Capital of Ashoka. <em>Image: Cash Denomination Calculator Editorial Team.</em></figcaption>
+                            <img src="/images/indian-coins-800.webp" srcset="/images/indian-coins-400.webp 400w, /images/indian-coins-800.webp 800w, /images/indian-coins-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 84px), 510px" alt="Illustration of Indian ₹10, ₹5, ₹2 and ₹1 coins with the Lion Capital of Ashoka" width="800" height="447" loading="lazy" decoding="async" class="content-image">
+                            <figcaption>Current Indian coins &mdash; &#8377;10, &#8377;5, &#8377;2, and &#8377;1 &mdash; all featuring the Lion Capital of Ashoka. <em>Illustrative image, not an exact reproduction of the coins.</em></figcaption>
                         </figure>
                     </div>
 
                     <div class="currency-grid">
                         <!-- ₹500 -->
                         <div class="currency-card" style="border-color: #6b7280;">
-                            <div class="currency-card-icon" aria-hidden="true">&#128181;</div>
+                            <div class="currency-card-icon" data-icon="&#128181;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;500</div>
                             <div class="currency-card-type">Note</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹200 -->
                         <div class="currency-card" style="border-color: #ca8a04;">
-                            <div class="currency-card-icon" aria-hidden="true">&#128181;</div>
+                            <div class="currency-card-icon" data-icon="&#128181;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;200</div>
                             <div class="currency-card-type">Note</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹100 -->
                         <div class="currency-card" style="border-color: #7c3aed;">
-                            <div class="currency-card-icon" aria-hidden="true">&#128181;</div>
+                            <div class="currency-card-icon" data-icon="&#128181;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;100</div>
                             <div class="currency-card-type">Note</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹50 -->
                         <div class="currency-card" style="border-color: #2563eb;">
-                            <div class="currency-card-icon" aria-hidden="true">&#128181;</div>
+                            <div class="currency-card-icon" data-icon="&#128181;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;50</div>
                             <div class="currency-card-type">Note</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹20 -->
                         <div class="currency-card" style="border-color: #65a30d;">
-                            <div class="currency-card-icon" aria-hidden="true">&#128181;</div>
+                            <div class="currency-card-icon" data-icon="&#128181;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;20</div>
                             <div class="currency-card-type">Note</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹10 -->
                         <div class="currency-card" style="border-color: #b45309;">
-                            <div class="currency-card-icon" aria-hidden="true">&#128181;</div>
+                            <div class="currency-card-icon" data-icon="&#128181;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;10</div>
                             <div class="currency-card-type">Note / Coin</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹5 -->
                         <div class="currency-card" style="border-color: #9ca3af;">
-                            <div class="currency-card-icon" aria-hidden="true">&#129689;</div>
+                            <div class="currency-card-icon" data-icon="&#129689;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;5</div>
                             <div class="currency-card-type">Coin</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹2 -->
                         <div class="currency-card" style="border-color: #6b7280;">
-                            <div class="currency-card-icon" aria-hidden="true">&#129689;</div>
+                            <div class="currency-card-icon" data-icon="&#129689;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;2</div>
                             <div class="currency-card-type">Coin</div>
                             <span class="currency-card-status status-active">Active</span>
                         </div>
                         <!-- ₹1 -->
                         <div class="currency-card" style="border-color: #d97706;">
-                            <div class="currency-card-icon" aria-hidden="true">&#129689;</div>
+                            <div class="currency-card-icon" data-icon="&#129689;" aria-hidden="true"></div>
                             <div class="currency-card-value">&#8377;1</div>
                             <div class="currency-card-type">Coin</div>
                             <span class="currency-card-status status-active">Active</span>
@@ -1054,15 +1078,15 @@
         <section id="blog" class="section blog-section" aria-labelledby="blog-title">
             <div class="container">
                 <div class="section-card">
-                    <h2 id="blog-title">
-                        <span class="section-title-icon" aria-hidden="true">&#128240;</span>
+                    <h2 id="blog-title" class="section-heading">
+                        <span class="section-title-icon" data-icon="&#128240;" aria-hidden="true"></span>
                         Latest From Our Blog
                     </h2>
 
                     <div class="blog-grid">
                         <!-- Article Card 1 -->
                         <article class="blog-card">
-                            <div class="blog-card-thumb" aria-hidden="true">&#128176;</div>
+                            <div class="blog-card-thumb" data-icon="&#128176;" aria-hidden="true"></div>
                             <div class="blog-card-body">
                                 <span class="blog-card-category">Tools</span>
                                 <h3 class="blog-card-title">What Is a Cash Denomination Calculator?</h3>
@@ -1072,7 +1096,7 @@
                         </article>
                         <!-- Article Card 2 -->
                         <article class="blog-card">
-                            <div class="blog-card-thumb" aria-hidden="true">&#127970;</div>
+                            <div class="blog-card-thumb" data-icon="&#127970;" aria-hidden="true"></div>
                             <div class="blog-card-body">
                                 <span class="blog-card-category">Banking</span>
                                 <h3 class="blog-card-title">Denomination Calculator for Bank Cash Deposits</h3>
@@ -1082,7 +1106,7 @@
                         </article>
                         <!-- Article Card 3 -->
                         <article class="blog-card">
-                            <div class="blog-card-thumb" aria-hidden="true">&#128200;</div>
+                            <div class="blog-card-thumb" data-icon="&#128200;" aria-hidden="true"></div>
                             <div class="blog-card-body">
                                 <span class="blog-card-category">Banking</span>
                                 <h3 class="blog-card-title">How Banks Use Denomination Calculators for Cash Tallying</h3>
@@ -1092,7 +1116,7 @@
                         </article>
                         <!-- Article Card 4 -->
                         <article class="blog-card">
-                            <div class="blog-card-thumb" aria-hidden="true">&#128196;</div>
+                            <div class="blog-card-thumb" data-icon="&#128196;" aria-hidden="true"></div>
                             <div class="blog-card-body">
                                 <span class="blog-card-category">Tools</span>
                                 <h3 class="blog-card-title">Cash Denomination Sheet: Format, Template &amp; Guide</h3>
@@ -1102,7 +1126,7 @@
                         </article>
                         <!-- Article Card 5 -->
                         <article class="blog-card">
-                            <div class="blog-card-thumb" aria-hidden="true">&#128178;</div>
+                            <div class="blog-card-thumb" data-icon="&#128178;" aria-hidden="true"></div>
                             <div class="blog-card-body">
                                 <span class="blog-card-category">Tools</span>
                                 <h3 class="blog-card-title">Free Online Denomination Calculators &mdash; Features Comparison</h3>
@@ -1112,7 +1136,7 @@
                         </article>
                         <!-- Article Card 6 -->
                         <article class="blog-card">
-                            <div class="blog-card-thumb" aria-hidden="true">&#128181;</div>
+                            <div class="blog-card-thumb" data-icon="&#128181;" aria-hidden="true"></div>
                             <div class="blog-card-body">
                                 <span class="blog-card-category">Indian Currency</span>
                                 <h3 class="blog-card-title">How to Count Mixed Currency Notes Quickly</h3>
@@ -1133,18 +1157,18 @@
         <section id="trust" class="section trust-section-wrap" aria-labelledby="trust-title">
             <div class="container">
                 <div class="section-card trust-section">
-                    <h2 id="trust-title">
-                        <span class="section-title-icon" aria-hidden="true">&#9989;</span>
+                    <h2 id="trust-title" class="section-heading">
+                        <span class="section-title-icon" data-icon="&#9989;" aria-hidden="true"></span>
                         Why Trust Cash Denomination Calculator?
                     </h2>
                     <p>Cash Denomination Calculator exists for one reason: to make denomination-wise cash counting faster, more accurate, and completely free for everyone in India who handles cash daily. Our tool is built and maintained by <a href="/about/#supraja">Supraja</a> (content &amp; development) and reviewed by <a href="/about/#omprakash">Omprakash</a>, a senior banker with 12+ years of cash operations experience at nationalised banks. Every factual claim on this site is sourced from official RBI publications, Indian legislation, or ICAI guidance notes &mdash; and we link to the original source so you can verify it yourself. Whether you searched for a <strong>cash calculator</strong>, a <strong>money calculator</strong>, or a <strong>cash counter</strong>, you have found a tool built by people who handle cash for a living.</p>
 
                     <div class="trust-indicators">
-                        <span class="trust-indicator">&#128218; All currency data sourced from RBI Annual Reports &amp; circulars</span>
-                        <span class="trust-indicator">&#9989; Content reviewed by <strong><a href="/about/#omprakash" style="color:inherit;">Omprakash</a></strong>, Senior Banker (12+ yrs)</span>
-                        <span class="trust-indicator">&#128260; Updated within 30 days of any RBI denomination policy change</span>
-                        <span class="trust-indicator">&#128274; Zero data collection &mdash; all calculations run locally in your browser</span>
-                        <span class="trust-indicator">&#9432; AI-assisted drafting &mdash; human-reviewed and fact-checked</span>
+                        <span class="trust-indicator" data-icon="&#128218;">All currency data sourced from RBI Annual Reports &amp; circulars</span>
+                        <span class="trust-indicator" data-icon="&#9989;">Content reviewed by <strong><a href="/about/#omprakash" style="color:inherit;">Omprakash</a></strong>, Senior Banker (12+ yrs)</span>
+                        <span class="trust-indicator" data-icon="&#128260;">Updated within 30 days of any RBI denomination policy change</span>
+                        <span class="trust-indicator" data-icon="&#128274;">Zero data collection &mdash; all calculations run locally in your browser</span>
+                        <span class="trust-indicator" data-icon="&#9432;">AI-assisted drafting &mdash; human-reviewed and fact-checked</span>
                     </div>
 
                     <p style="margin-top:var(--space-md);"><strong>Our editorial process:</strong> Articles and tool descriptions are drafted with AI assistance by our editorial team, then fact-checked against primary sources (RBI.org.in, legislative databases, ICAI publications), and reviewed by <a href="/about/#omprakash">Omprakash</a> for procedural accuracy before publication. We include a &ldquo;Last updated&rdquo; date and source citations on every content page. If you find an error, <a href="/contact.html">please let us know</a> and we will correct it within 48 hours.</p>
