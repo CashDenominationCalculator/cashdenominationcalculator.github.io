@@ -312,6 +312,20 @@
     const shareBtn = $('#btn-share');
     if (shareBtn) shareBtn.addEventListener('click', shareSummary);
 
+    // Try the worked example shown under the grand total
+    const exampleBtn = $('#btn-try-example');
+    if (exampleBtn) {
+      exampleBtn.addEventListener('click', () => {
+        const example = { 'denom-500': 15, 'denom-100': 22, 'denom-50': 8, 'denom-10': 30 };
+        DENOMINATIONS.forEach(d => {
+          const input = $(`#${d.id}`);
+          if (!input) return;
+          input.value = example[d.id] ? String(example[d.id]) : '';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      });
+    }
+
     // Stats toggle
     if (statsToggleEl) {
       statsToggleEl.addEventListener('click', () => {

@@ -3693,3 +3693,123 @@ html {
 .conv-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin: var(--space-sm) 0 var(--space-lg); }
 .conv-downloads { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .conv-downloads .tool-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* ==========================================================
+   Layout-audit fixes (December 2026)
+   ========================================================== */
+
+/* Decorative icons are drawn by CSS from data-icon, so they are not part of the page text */
+[data-icon]::before {
+  content: attr(data-icon);
+  content: attr(data-icon) / "";
+}
+
+/* One clear step per heading level: H1 > H2 > H3 at every width */
+.hero h1 { font-size: var(--font-size-3xl); }
+.section-heading { font-size: var(--font-size-2xl); margin-bottom: var(--space-md); }
+.calculator-header h2 { font-size: var(--font-size-2xl); }
+
+@media (min-width: 768px) {
+  .hero h1 { font-size: var(--font-size-4xl); }
+  .section-heading { font-size: var(--font-size-3xl); }
+  .calculator-header h2 { font-size: var(--font-size-3xl); }
+}
+
+@media (min-width: 1024px) {
+  .hero h1 { font-size: 2.75rem; }
+}
+
+/* Case-study titles are now H3 headings inside the content block */
+.content-block h3.case-study-title {
+  font-size: var(--font-size-lg);
+  margin-top: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: left;
+  color: #8b6914;
+}
+
+[data-theme="dark"] .content-block h3.case-study-title { color: #e0b84a; }
+
+@media (min-width: 768px) {
+  .content-block h3.case-study-title { font-size: var(--font-size-xl); }
+}
+
+/* Trust badges and the keyword line now sit under the calculator */
+.trust-badges--light {
+  margin: var(--space-lg) 0 0;
+}
+
+.trust-badges--light .trust-badge {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.calc-note {
+  max-width: 800px;
+  margin: var(--space-md) auto 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Worked example under the grand total */
+.calc-example {
+  margin: var(--space-md) 0 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.calc-example-btn {
+  margin-left: var(--space-xs);
+  padding: 2px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.calc-example-btn:hover,
+.calc-example-btn:focus-visible {
+  background: var(--color-primary-light);
+}
+
+/* On phones the calculator sits right under the hero, so the scroll button is not needed */
+@media (max-width: 767px) {
+  .hero-cta--wide-only { display: none; }
+}
+
+/* Captions read better unjustified */
+.content-block figcaption { text-align: left; }
+
+/* The tall phone screenshot stays narrow so it does not fill a whole screen */
+.content-figure--phone {
+  max-width: 260px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) {
+  .content-figure--phone {
+    max-width: 300px;
+    margin: 0 0 var(--space-md) var(--space-lg);
+  }
+}
+
+/* Keep the input column aligned on phones: an "auto" subtotal column made each row a different width */
+@media (max-width: 600px) {
+  .denom-grid-header,
+  .denom-row {
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .calc-example,
+  .calc-note { display: none !important; }
+}
