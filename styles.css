@@ -3960,3 +3960,69 @@ html {
   word-break: normal;
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================
+   Calculator: ₹10 note and coin rows, history note, print sheet (December 2026)
+   ========================================================== */
+
+/* Phones hide the Note/Coin label to save space, but the two ₹10 rows need it */
+@media (max-width: 480px) {
+  .denom-row--ten .denom-type { display: block; line-height: 1.2; }
+}
+
+/* Statistics labels now include "₹10 note" and "₹10 coin" */
+.stat-bar-row { grid-template-columns: 76px minmax(0, 1fr) 50px; }
+
+/* Says where the saved history lives */
+.history-note {
+  margin: 0;
+  padding: 0 var(--space-lg) var(--space-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+/* Print: denomination sheet only.
+   On the calculator page (body.calc-print), printing shows only #print-sheet,
+   which calculator.js fills with the entered counts just before printing. */
+.print-sheet { display: none; }
+
+@media print {
+  body.calc-print > *:not(.print-sheet) { display: none !important; }
+  body.calc-print { background: #fff !important; }
+  body.calc-print .print-sheet {
+    display: block !important;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    max-width: 180mm;
+    margin: 0 auto;
+  }
+  .print-sheet .ps-title { font-size: 18pt; margin: 0 0 2mm; text-align: center; color: #000; }
+  .print-sheet .ps-meta { text-align: center; margin: 0 0 6mm; color: #333; }
+  .print-sheet .ps-table { width: 100%; border-collapse: collapse; margin: 0 0 5mm; }
+  .print-sheet .ps-table th,
+  .print-sheet .ps-table td { border: 1px solid #555; padding: 2mm 3mm; text-align: left; color: #000; }
+  .print-sheet .ps-table thead th {
+    background: #e6e6e6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-sheet .ps-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .print-sheet tfoot td { font-weight: 600; }
+  .print-sheet .ps-total td {
+    font-size: 13pt;
+    font-weight: 700;
+    background: #f2f2f2;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-sheet .ps-words { margin: 0 0 14mm; }
+  .print-sheet .ps-sign { display: flex; justify-content: space-between; gap: 20mm; margin: 0 0 8mm; }
+  .print-sheet .ps-sign-line { flex: 1; border-top: 1px solid #000; padding-top: 1.5mm; font-size: 10pt; }
+  .print-sheet .ps-foot { text-align: center; font-size: 9pt; color: #555; margin: 0; }
+  .print-sheet .ps-empty { text-align: center; margin-top: 10mm; }
+  .print-sheet table,
+  .print-sheet tr { break-inside: avoid; }
+}

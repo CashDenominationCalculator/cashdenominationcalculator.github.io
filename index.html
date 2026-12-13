@@ -128,7 +128,7 @@
                 "name": "Does this tool store my financial data?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No, this calculator does not store, transmit, or collect any financial data you enter. All calculations happen locally in your browser using JavaScript. Your recent calculation history is stored only in your browser's localStorage and never leaves your device."
+                    "text": "Only in your own browser. The calculator never sends the counts you enter to any server: all calculations run in your browser using JavaScript. To show Recent Calculations, it keeps your last 5 calculations in your browser's local storage on this device. Anyone using the same browser can see them, so on a shared computer use the Clear History button, or clear your browser data, to delete them."
                 }
             },
             {
@@ -297,7 +297,7 @@
     </script>
 
 </head>
-<body>
+<body class="calc-print">
 
     <!-- Skip to Content (Accessibility) -->
     <a href="#calculator" class="skip-link">Skip to Calculator</a>
@@ -495,16 +495,28 @@
                                 <div class="denom-subtotal" role="cell" id="sub-denom-20">&#8377;0</div>
                             </div>
 
-                            <!-- ₹10 Note/Coin -->
-                            <div class="denom-row" role="row">
+                            <!-- ₹10 Note -->
+                            <div class="denom-row denom-row--ten" role="row">
                                 <div class="denom-label" role="cell">
                                     <span class="denom-icon" data-icon="&#128181;" aria-hidden="true"></span>
-                                    <span>&#8377;10 <span class="denom-type">Note/Coin</span></span>
+                                    <span>&#8377;10 <span class="denom-type">Note</span></span>
                                 </div>
                                 <div class="denom-input-wrap" role="cell">
-                                    <input type="number" id="denom-10" class="denom-input" inputmode="numeric" pattern="[0-9]*" min="0" placeholder="0" aria-label="Number of 10 rupee notes or coins" tabindex="0">
+                                    <input type="number" id="denom-10" class="denom-input" inputmode="numeric" pattern="[0-9]*" min="0" placeholder="0" aria-label="Number of 10 rupee notes" tabindex="0">
                                 </div>
                                 <div class="denom-subtotal" role="cell" id="sub-denom-10">&#8377;0</div>
+                            </div>
+
+                            <!-- ₹10 Coin -->
+                            <div class="denom-row denom-row--ten" role="row">
+                                <div class="denom-label" role="cell">
+                                    <span class="denom-icon" data-icon="&#129689;" aria-hidden="true"></span>
+                                    <span>&#8377;10 <span class="denom-type">Coin</span></span>
+                                </div>
+                                <div class="denom-input-wrap" role="cell">
+                                    <input type="number" id="denom-10-coin" class="denom-input" inputmode="numeric" pattern="[0-9]*" min="0" placeholder="0" aria-label="Number of 10 rupee coins" tabindex="0">
+                                </div>
+                                <div class="denom-subtotal" role="cell" id="sub-denom-10-coin">&#8377;0</div>
                             </div>
 
                             <!-- ₹5 Coin -->
@@ -555,7 +567,7 @@
                             </div>
                         </div>
 
-                        <p class="calc-example">Example from Step 1: 15 &times; &#8377;500 + 22 &times; &#8377;100 + 8 &times; &#8377;50 + 30 &times; &#8377;10 = <strong>&#8377;10,400</strong>. <button type="button" class="calc-example-btn" id="btn-try-example">Try this example</button></p>
+                        <p class="calc-example">Example from Step 1: 15 &times; &#8377;500 + 22 &times; &#8377;100 + 8 &times; &#8377;50 + 30 &times; &#8377;10 coins = <strong>&#8377;10,400</strong>. <button type="button" class="calc-example-btn" id="btn-try-example">Try this example</button></p>
 
                         <!-- Statistics Panel -->
                         <div class="stats-panel">
@@ -601,6 +613,7 @@
                                 <div class="history-inner" id="history-list">
                                     <p class="history-empty">No recent calculations saved yet.</p>
                                 </div>
+                                <p class="history-note">Your last 5 calculations are saved only in this browser on this device. Anyone using this browser can see them; Clear History deletes them.</p>
                                 <button class="history-clear-btn" id="btn-clear-history">Clear History</button>
                             </div>
                         </div>
@@ -611,7 +624,7 @@
                 <div class="trust-badges trust-badges--light" role="list">
                     <span class="trust-badge" role="listitem">&#10003; Based on RBI-recognized denominations</span>
                     <span class="trust-badge" role="listitem">&#10003; 100% Free &amp; Private</span>
-                    <span class="trust-badge" role="listitem">&#10003; No data stored &mdash; calculations happen in your browser</span>
+                    <span class="trust-badge" role="listitem">&#10003; Your counts stay on this device &mdash; never sent to a server</span>
                     <span class="trust-badge" role="listitem">&#10003; Works offline</span>
                 </div>
                 <p class="calc-note">Whether you call it a <strong>cash calculator</strong>, a <strong>note calculator</strong>, or a <strong>money calculator</strong>, it does one job perfectly: turn a pile of Indian notes and coins into an exact rupee total in seconds.</p>
@@ -698,15 +711,15 @@
 
                     <p>Start by physically sorting your cash into separate piles &mdash; one pile per denomination. This is not a shortcut; it is the standard operating procedure described in the <strong>RBI&rsquo;s Master Direction on Currency Distribution and Exchange</strong><a href="#sources" class="source-ref" title="See source 1">[1]</a>. Bank branches sort incoming cash into denomination-wise bundles of 100 notes each, and even machine-counted cash is verified against denomination totals. Applying the same discipline at home or at your shop dramatically reduces errors.</p>
 
-                    <p>The calculator lists all nine denominations currently in active circulation as recognised by the RBI: &#8377;500, &#8377;200, &#8377;100, &#8377;50, and &#8377;20 banknotes; the &#8377;10 denomination (which circulates as both a <a href="https://www.rbi.org.in/Scripts/ic_banknotes.aspx" rel="nofollow noopener" target="_blank">Mahatma Gandhi Series banknote</a> and a bimetallic coin); and &#8377;5, &#8377;2, and &#8377;1 coins. Each input field accepts only positive whole numbers &mdash; the tool automatically strips out decimals, negative signs, and non-numeric characters &mdash; so there is no risk of accidental entry errors.</p>
+                    <p>The calculator lists all nine denominations currently in active circulation as recognised by the RBI: &#8377;500, &#8377;200, &#8377;100, &#8377;50, and &#8377;20 banknotes; the &#8377;10 denomination, which circulates as both a <a href="https://www.rbi.org.in/Scripts/ic_banknotes.aspx" rel="nofollow noopener" target="_blank">Mahatma Gandhi Series banknote</a> and a bimetallic coin, so it has one row for notes and one for coins; and &#8377;5, &#8377;2, and &#8377;1 coins. Each input field accepts only positive whole numbers &mdash; the tool automatically strips out decimals, negative signs, and non-numeric characters &mdash; so there is no risk of accidental entry errors.</p>
 
                     <figure class="content-figure content-figure-right">
-                        <img src="/images/denomination-sheet-example-800.webp" srcset="/images/denomination-sheet-example-400.webp 400w, /images/denomination-sheet-example-800.webp 800w, /images/denomination-sheet-example-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 84px), 420px" alt="Denomination sheet from the calculator's Download PDF button for 15 × ₹500, 22 × ₹100, 8 × ₹50 and 30 × ₹10, with a ₹10,400 grand total and the amount in words" width="800" height="519" loading="lazy" decoding="async" class="content-image">
-                        <figcaption>The sheet that the Download PDF button produces for the example below: one row per denomination, a &#8377;10,400 grand total and the amount in words. <em>Screenshot of this calculator.</em></figcaption>
+                        <img src="/images/denomination-sheet-example-800.webp" srcset="/images/denomination-sheet-example-400.webp 400w, /images/denomination-sheet-example-800.webp 800w, /images/denomination-sheet-example-1200.webp 1200w" sizes="(max-width: 767px) calc(100vw - 84px), 420px" alt="Printed cash denomination sheet from the calculator for 15 × ₹500, 22 × ₹100, 8 × ₹50 and 30 × ₹10 coins, with a ₹10,400 grand total, the amount in words and signature lines" width="800" height="639" loading="lazy" decoding="async" class="content-image">
+                        <figcaption>The sheet that the Print and Download PDF buttons produce for the example below: one row per denomination you entered, a &#8377;10,400 grand total, the amount in words and lines for signatures. <em>Screenshot of this calculator.</em></figcaption>
                     </figure>
 
                     <div class="example-box">
-                        <strong>Practical example:</strong> Suppose you are a kirana store owner closing the register. Your cash drawer has 15 notes of &#8377;500, 22 notes of &#8377;100, 8 notes of &#8377;50, and 30 coins of &#8377;10. Enter <code>15</code> in the &#8377;500 row, <code>22</code> in the &#8377;100 row, <code>8</code> in the &#8377;50 row, and <code>30</code> in the &#8377;10 row. The subtotals update instantly to &#8377;7,500 + &#8377;2,200 + &#8377;400 + &#8377;300 = grand total of &#8377;10,400. No button press needed.
+                        <strong>Practical example:</strong> Suppose you are a kirana store owner closing the register. Your cash drawer has 15 notes of &#8377;500, 22 notes of &#8377;100, 8 notes of &#8377;50, and 30 coins of &#8377;10. Enter <code>15</code> in the &#8377;500 row, <code>22</code> in the &#8377;100 row, <code>8</code> in the &#8377;50 row, and <code>30</code> in the &#8377;10 coin row. The subtotals update instantly to &#8377;7,500 + &#8377;2,200 + &#8377;400 + &#8377;300 = grand total of &#8377;10,400. No button press needed.
                     </div>
 
                     <div class="expert-tip">
@@ -761,7 +774,7 @@
                     <h2 id="who-should-use-title">Who Should Use This Calculator?</h2>
 
                     <figure class="content-figure content-figure-right content-figure--phone">
-                        <img src="/images/calculator-phone-example-760.webp" srcset="/images/calculator-phone-example-400.webp 400w, /images/calculator-phone-example-760.webp 760w" sizes="(max-width: 767px) 260px, 300px" alt="The calculator on a phone screen with the Step 1 example entered, showing a grand total of ₹10,400" width="760" height="2066" loading="lazy" decoding="async" class="content-image">
+                        <img src="/images/calculator-phone-example-760.webp" srcset="/images/calculator-phone-example-400.webp 400w, /images/calculator-phone-example-760.webp 760w" sizes="(max-width: 767px) 260px, 300px" alt="The calculator on a phone screen with the Step 1 example entered, showing a grand total of ₹10,400" width="760" height="2236" loading="lazy" decoding="async" class="content-image">
                         <figcaption>The calculator on a phone, with a shopkeeper&rsquo;s closing count from Step 1 entered. Everything runs in the browser; there is no app to install. <em>Screenshot of this calculator.</em></figcaption>
                     </figure>
 
@@ -895,7 +908,7 @@
                                 <span class="faq-icon" aria-hidden="true">&#9660;</span>
                             </button>
                             <div class="faq-answer">
-                                <div class="faq-answer-inner">No, this calculator does not store, transmit, or collect any financial data you enter. All calculations happen locally in your browser using JavaScript. Your recent calculation history is stored only in your browser&rsquo;s localStorage and never leaves your device. You can clear it at any time.</div>
+                                <div class="faq-answer-inner">Only in your own browser. The calculator never sends the counts you enter to any server: all calculations run in your browser using JavaScript. To show Recent Calculations, it keeps your last 5 calculations in your browser&rsquo;s local storage on this device. Anyone using the same browser can see them, so on a shared computer use the Clear History button, or clear your browser data, to delete them.</div>
                             </div>
                         </div>
 
@@ -1248,6 +1261,10 @@
             </div>
         </div>
     </div>
+
+    <!-- Print-only cash denomination sheet: filled by calculator.js just before printing.
+         On this page, printing shows only this sheet (see "Print: denomination sheet only" in styles.css). -->
+    <div id="print-sheet" class="print-sheet"></div>
 
     <!-- Calculator Script -->
     <script src="calculator.js"></script>

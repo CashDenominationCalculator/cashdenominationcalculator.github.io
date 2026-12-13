@@ -12,16 +12,19 @@
   /* ==========================================================
      CONFIGURATION
      ========================================================== */
+  // The \u20B910 note and the \u20B910 coin have separate rows, so note and coin counts stay correct.
+  // `short` is the label used in the statistics bars and the history list.
   const DENOMINATIONS = [
-    { value: 500, id: 'denom-500', type: 'Note',  icon: '\uD83D\uDCB5' },
-    { value: 200, id: 'denom-200', type: 'Note',  icon: '\uD83D\uDCB5' },
-    { value: 100, id: 'denom-100', type: 'Note',  icon: '\uD83D\uDCB5' },
-    { value: 50,  id: 'denom-50',  type: 'Note',  icon: '\uD83D\uDCB5' },
-    { value: 20,  id: 'denom-20',  type: 'Note',  icon: '\uD83D\uDCB5' },
-    { value: 10,  id: 'denom-10',  type: 'Note/Coin', icon: '\uD83D\uDCB5' },
-    { value: 5,   id: 'denom-5',   type: 'Coin',  icon: '\uD83E\uDE99' },
-    { value: 2,   id: 'denom-2',   type: 'Coin',  icon: '\uD83E\uDE99' },
-    { value: 1,   id: 'denom-1',   type: 'Coin',  icon: '\uD83E\uDE99' }
+    { value: 500, id: 'denom-500',     type: 'Note', short: '\u20B9500' },
+    { value: 200, id: 'denom-200',     type: 'Note', short: '\u20B9200' },
+    { value: 100, id: 'denom-100',     type: 'Note', short: '\u20B9100' },
+    { value: 50,  id: 'denom-50',      type: 'Note', short: '\u20B950' },
+    { value: 20,  id: 'denom-20',      type: 'Note', short: '\u20B920' },
+    { value: 10,  id: 'denom-10',      type: 'Note', short: '\u20B910 note' },
+    { value: 10,  id: 'denom-10-coin', type: 'Coin', short: '\u20B910 coin' },
+    { value: 5,   id: 'denom-5',       type: 'Coin', short: '\u20B95' },
+    { value: 2,   id: 'denom-2',       type: 'Coin', short: '\u20B92' },
+    { value: 1,   id: 'denom-1',       type: 'Coin', short: '\u20B91' }
   ];
 
   const HISTORY_KEY = 'cashcalc_history';
@@ -173,14 +176,11 @@
 
       if (d.type === 'Coin') {
         totalCoins += qty;
-      } else if (d.type === 'Note') {
-        totalNotes += qty;
       } else {
-        // Note/Coin — count as notes for ₹10
         totalNotes += qty;
       }
 
-      breakdown.push({ denom: d.value, type: d.type, qty, subtotal });
+      breakdown.push({ denom: d.value, label: d.short, type: d.type, qty, subtotal });
     });
 
     // Update grand total with count-up effect
@@ -257,7 +257,7 @@
     if (!statsBarContainer) return;
 
     let html = '';
-    let highest = { denom: 0, subtotal: 0 };
+    let highest = { label: '', subtotal: 0 };
     let uniqueCount = 0;
 
     breakdown.forEach(b => {
@@ -265,13 +265,13 @@
       if (b.qty > 0) {
         uniqueCount++;
         if (b.subtotal > highest.subtotal) {
-          highest = { denom: b.denom, subtotal: b.subtotal };
+          highest = { label: b.label, subtotal: b.subtotal };
         }
       }
 
       html += `
         <div class="stat-bar-row">
-          <span class="stat-bar-label">\u20B9${b.denom}</span>
+          <span class="stat-bar-label">${b.label}</span>
           <div class="stat-bar-track">
             <div class="stat-bar-fill" style="width:${pct}%"></div>
           </div>
@@ -281,7 +281,7 @@
 
     statsBarContainer.innerHTML = html;
     if (statHighest) {
-      statHighest.textContent = highest.subtotal > 0 ? '\u20B9' + highest.denom : '\u2014';
+      statHighest.textContent = highest.subtotal > 0 ? highest.label : '\u2014';
     }
     if (statUnique) {
       statUnique.textContent = uniqueCount;
@@ -296,13 +296,15 @@
     const resetBtn = $('#btn-reset');
     if (resetBtn) resetBtn.addEventListener('click', showResetDialog);
 
-    // Print
+    // Print and PDF both print only the cash denomination sheet, and only once a count is entered.
     const printBtn = $('#btn-print');
-    if (printBtn) printBtn.addEventListener('click', () => window.print());
+    if (printBtn) printBtn.addEventListener('click', () => printSheet(false));
 
-    // PDF
     const pdfBtn = $('#btn-pdf');
-    if (pdfBtn) pdfBtn.addEventListener('click', downloadPDF);
+    if (pdfBtn) pdfBtn.addEventListener('click', () => printSheet(true));
+
+    // Ctrl+P or the browser menu: refresh the sheet with the current counts first.
+    window.addEventListener('beforeprint', renderPrintSheet);
 
     // Copy
     const copyBtn = $('#btn-copy');
@@ -316,7 +318,7 @@
     const exampleBtn = $('#btn-try-example');
     if (exampleBtn) {
       exampleBtn.addEventListener('click', () => {
-        const example = { 'denom-500': 15, 'denom-100': 22, 'denom-50': 8, 'denom-10': 30 };
+        const example = { 'denom-500': 15, 'denom-100': 22, 'denom-50': 8, 'denom-10-coin': 30 };
         DENOMINATIONS.forEach(d => {
           const input = $(`#${d.id}`);
           if (!input) return;
@@ -429,125 +431,105 @@
     }
   }
 
-  /* ---------- PDF Download ---------- */
-  function downloadPDF() {
-    // Use the print stylesheet approach — opens a new window with formatted content
-    const content = buildPrintContent();
-    const win = window.open('', '_blank', 'width=800,height=600');
-    if (!win) {
-      showToast('Please allow pop-ups to download PDF');
-      return;
-    }
-    win.document.write(content);
-    win.document.close();
-    win.focus();
-    setTimeout(() => {
-      win.print();
-      // win.close(); // Let user close after printing/saving as PDF
-    }, 500);
-    showToast('Print dialog opened — save as PDF');
-  }
-
-  function buildPrintContent() {
-    const now = new Date();
-    const date = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-    const time = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-
-    let rows = '';
+  /* ---------- Current counts (shared by print, copy and history) ---------- */
+  function getCounts() {
+    const rows = [];
     let grandTotal = 0;
     let totalNotes = 0;
     let totalCoins = 0;
+    let notesAmount = 0;
+    let coinsAmount = 0;
 
     DENOMINATIONS.forEach(d => {
       const input = $(`#${d.id}`);
       const qty = input ? parseInt(input.value, 10) || 0 : 0;
       const subtotal = qty * d.value;
       grandTotal += subtotal;
-      if (d.type === 'Coin') totalCoins += qty;
-      else totalNotes += qty;
-
-      if (qty > 0) {
-        rows += `<tr>
-          <td style="padding:8px 12px;border:1px solid #ddd;text-align:center;">\u20B9${d.value} (${d.type})</td>
-          <td style="padding:8px 12px;border:1px solid #ddd;text-align:center;">${qty}</td>
-          <td style="padding:8px 12px;border:1px solid #ddd;text-align:right;">\u20B9${formatIndian(subtotal)}</td>
-        </tr>`;
+      if (d.type === 'Coin') {
+        totalCoins += qty;
+        coinsAmount += subtotal;
+      } else {
+        totalNotes += qty;
+        notesAmount += subtotal;
       }
+      if (qty > 0) rows.push({ d, qty, subtotal });
     });
 
-    if (!rows) {
-      rows = '<tr><td colspan="3" style="padding:20px;text-align:center;color:#888;">No denominations entered</td></tr>';
+    return { rows, grandTotal, totalNotes, totalCoins, notesAmount, coinsAmount };
+  }
+
+  /* ---------- Print / PDF: the cash denomination sheet only ---------- */
+  function printSheet(asPdf) {
+    if (getCounts().rows.length === 0) {
+      showToast('Enter at least one note or coin count, then print.');
+      const first = $(`#${DENOMINATIONS[0].id}`);
+      if (first) first.focus();
+      return;
+    }
+    renderPrintSheet();
+    if (asPdf) {
+      showToast('In the print window, choose “Save as PDF”.');
+      setTimeout(() => window.print(), 400);
+    } else {
+      window.print();
+    }
+  }
+
+  function renderPrintSheet() {
+    const sheet = $('#print-sheet');
+    if (!sheet) return;
+    const c = getCounts();
+
+    if (c.rows.length === 0) {
+      sheet.innerHTML =
+        '<h1 class="ps-title">Cash Denomination Sheet</h1>' +
+        '<p class="ps-empty">No counts entered yet. Enter how many notes and coins you have in the calculator, then print again.</p>';
+      return;
     }
 
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Denomination Sheet — Cash Denomination Calculator</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 40px; color: #333; }
-    h1 { font-size: 20px; text-align: center; margin-bottom: 4px; }
-    .subtitle { text-align: center; color: #666; margin-bottom: 20px; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-    th { background: #1a73e8; color: #fff; padding: 10px 12px; border: 1px solid #1a73e8; font-size: 14px; }
-    .total-row td { font-weight: bold; background: #f0f7ff; font-size: 15px; }
-    .words { text-align: center; font-style: italic; color: #555; margin: 10px 0; font-size: 13px; }
-    .meta { text-align: center; color: #888; font-size: 12px; margin-top: 20px; }
-    .counts { text-align: center; margin: 10px 0; font-size: 13px; color: #555; }
-    .footer { text-align: center; margin-top: 30px; font-size: 11px; color: #aaa; border-top: 1px solid #eee; padding-top: 10px; }
-    @media print {
-      body { margin: 20px; }
-      @page { margin: 1cm; }
-    }
-  </style>
-</head>
-<body>
-  <h1>Cash Denomination Sheet</h1>
-  <p class="subtitle">Generated on ${date} at ${time} | Cash Denomination Calculator</p>
-  <table>
-    <thead>
-      <tr>
-        <th style="text-align:center;">Denomination</th>
-        <th style="text-align:center;">Count</th>
-        <th style="text-align:right;">Subtotal</th>
-      </tr>
-    </thead>
-    <tbody>
-      ${rows}
-      <tr class="total-row">
-        <td style="padding:10px 12px;border:1px solid #ddd;text-align:center;" colspan="2">Grand Total</td>
-        <td style="padding:10px 12px;border:1px solid #ddd;text-align:right;">\u20B9${formatIndian(grandTotal)}</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="words">${grandTotal > 0 ? numberToWordsINR(grandTotal) + ' Only' : 'Zero Rupees'}</p>
-  <p class="counts">Total Notes: ${totalNotes} | Total Coins: ${totalCoins}</p>
-  <div class="footer">
-    <p>Generated by Cash Denomination Calculator — Indian Cash Denomination Calculator</p>
-    <p>https://cashdenominationcalculator.github.io/</p>
-  </div>
-</body>
-</html>`;
+    const now = new Date();
+    const date = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    const time = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    const money = n => '₹' + formatIndian(n);
+
+    const body = c.rows.map(r => `
+          <tr>
+            <td>₹${r.d.value}</td>
+            <td>${r.d.type}</td>
+            <td class="ps-num">${formatIndian(r.qty)}</td>
+            <td class="ps-num">${money(r.subtotal)}</td>
+          </tr>`).join('');
+
+    sheet.innerHTML = `
+      <h1 class="ps-title">Cash Denomination Sheet</h1>
+      <p class="ps-meta">Date: ${date} &nbsp;&middot;&nbsp; Time: ${time}</p>
+      <table class="ps-table">
+        <thead>
+          <tr><th>Denomination</th><th>Type</th><th class="ps-num">Count</th><th class="ps-num">Amount</th></tr>
+        </thead>
+        <tbody>${body}
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">Total notes</td><td class="ps-num">${formatIndian(c.totalNotes)}</td><td class="ps-num">${money(c.notesAmount)}</td></tr>
+          <tr><td colspan="2">Total coins</td><td class="ps-num">${formatIndian(c.totalCoins)}</td><td class="ps-num">${money(c.coinsAmount)}</td></tr>
+          <tr class="ps-total"><td colspan="3">Grand total</td><td class="ps-num">${money(c.grandTotal)}</td></tr>
+        </tfoot>
+      </table>
+      <p class="ps-words"><strong>Amount in words:</strong> ${numberToWordsINR(c.grandTotal)} Only</p>
+      <div class="ps-sign">
+        <div class="ps-sign-line">Counted by</div>
+        <div class="ps-sign-line">Verified by</div>
+      </div>
+      <p class="ps-foot">Prepared with Cash Denomination Calculator &middot; cashdenominationcalculator.github.io</p>`;
   }
 
   /* ---------- Build Summary Text ---------- */
   function buildSummaryText() {
     const lines = ['=== Cash Denomination Summary ===\n'];
-    let grandTotal = 0;
-    let totalNotes = 0;
-    let totalCoins = 0;
+    const { rows, grandTotal, totalNotes, totalCoins } = getCounts();
 
-    DENOMINATIONS.forEach(d => {
-      const input = $(`#${d.id}`);
-      const qty = input ? parseInt(input.value, 10) || 0 : 0;
-      const subtotal = qty * d.value;
-      grandTotal += subtotal;
-      if (d.type === 'Coin') totalCoins += qty;
-      else totalNotes += qty;
-
-      if (qty > 0) {
-        lines.push(`\u20B9${d.value} (${d.type}) x ${qty} = \u20B9${formatIndian(subtotal)}`);
-      }
+    rows.forEach(r => {
+      lines.push(`₹${r.d.value} (${r.d.type}) x ${r.qty} = ₹${formatIndian(r.subtotal)}`);
     });
 
     lines.push('\n---');
@@ -563,32 +545,23 @@
      HISTORY (localStorage)
      ========================================================== */
   function saveToHistory() {
-    let grandTotal = 0;
-    const data = {};
-    let hasValue = false;
-
-    DENOMINATIONS.forEach(d => {
-      const input = $(`#${d.id}`);
-      const qty = input ? parseInt(input.value, 10) || 0 : 0;
-      if (qty > 0) {
-        data[d.value] = qty;
-        hasValue = true;
-      }
-      grandTotal += qty * d.value;
-    });
-
-    if (!hasValue) return;
+    const { rows, grandTotal } = getCounts();
+    if (rows.length === 0) return;
 
     const history = getHistory();
 
     // Don't save duplicate of last entry
     if (history.length > 0 && history[0].total === grandTotal) return;
 
+    // Keyed by row id, so the ₹10 note and ₹10 coin rows stay separate
+    const data = {};
+    rows.forEach(r => { data[r.d.id] = r.qty; });
+
     const entry = {
       timestamp: Date.now(),
       total: grandTotal,
       data: data,
-      summary: buildQuickSummary(data)
+      summary: buildQuickSummary(rows)
     };
 
     history.unshift(entry);
@@ -634,11 +607,8 @@
     historyListEl.innerHTML = html;
   }
 
-  function buildQuickSummary(data) {
-    const parts = [];
-    Object.keys(data).sort((a, b) => b - a).forEach(denom => {
-      parts.push(`\u20B9${denom}\u00D7${data[denom]}`);
-    });
+  function buildQuickSummary(rows) {
+    const parts = rows.map(r => `${r.d.short}\u00D7${r.qty}`);
     return parts.slice(0, 4).join(', ') + (parts.length > 4 ? '...' : '');
   }
 
